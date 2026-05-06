@@ -3,143 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nomura | Mobility Design & Gaming Portfolio</title>
-    <meta name="description" content="ノムラの自己紹介ページです。モビリティデザイン、ゲーム、そしてAIとの共生について紹介しています。">
+    <title>MeyMeyくん.exe - AIネーミングジェネレーター</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Noto+Sans+JP:wght@300;400;700&family=Outfit:wght@300;400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@700&family=Noto+Sans+JP:wght@300;400;700&family=Orbitron:wght@700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <div class="background-grid"></div>
-    <canvas id="tire-tracks"></canvas>
-    <div class="toy-minicar" id="minicar"></div>
-    <div class="animated-sketch-lines">
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
-            <!-- Abstract Pencil Strokes -->
-            <path class="sketch-path p1" d="M -100 200 Q 300 150 1100 250" />
-            <path class="sketch-path p2" d="M 1100 500 Q 700 550 -100 450" />
-            <path class="sketch-path p3" d="M -100 800 Q 400 850 1100 750" />
-            <path class="sketch-path p4" d="M 200 100 C 400 50 600 50 800 100" />
-            <path class="sketch-path p5" d="M 150 150 C 350 250 650 250 850 150" />
-        </svg>
-    </div>
-    <div class="technical-overlay">
-        <div class="line vertical left"></div>
-        <div class="line vertical right"></div>
-        <div class="line horizontal top"></div>
-    </div>
-    
-    <header>
-        <nav>
-            <div class="logo">NOMURA<span>_PROTOTYPE</span></div>
-            <ul>
-                <li><a href="#about">Design</a></li>
-                <li><a href="#hobbies">Lifestyle</a></li>
-                <li><a href="#vision">Philosophy</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-        <section id="hero">
-            <div class="container">
-                <div class="hero-layout">
-                    <div class="hero-content">
-                        <div class="profile-frame reveal">
-                            <img src="assets/audi-character.png" alt="Futuristic Car Design" class="profile-img">
-                            <div class="frame-tag">MODEL: X-01</div>
-                            <div class="profile-name-plate">NOMURA.SYS</div>
-                        </div>
-                        <h1 class="reveal">I'm <span>Nomura</span></h1>
-                        <p class="subtitle reveal">大学院1年生 | プロダクトデザイン専攻</p>
-                        <p class="subtitle reveal">Mobility Designer | Competitive Gamer</p>
-                        <div class="hero-stats reveal">
-                            <div class="stat"><span>PASSION</span><div class="bar"><div class="fill" style="width: 95%;"></div></div></div>
-                            <div class="stat"><span>SKILL</span><div class="bar"><div class="fill" style="width: 85%;"></div></div></div>
-                        </div>
-                    </div>
+<body class="theme-default">
+    <div id="dynamic-bg" class="bg-overlay"></div>
+    <main class="wizard-container">
+        <header>
+            <div class="logo">MeyMeyくん<span>.exe</span></div>
+        </header>
+        <div class="wizard-card card">
+            <div class="step active" data-step="1">
+                <span class="step-num">01</span>
+                <h2>何を名付けますか？</h2>
+                <p>キャラクター、剣、魔法の街など、対象を入力してください。</p>
+                <input type="text" id="input-category" placeholder="例：伝説の聖騎士、古代の魔導書">
+                <button class="btn-next">次へ進む</button>
+            </div>
+            <div class="step" data-step="2">
+                <span class="step-num">02</span>
+                <h2>どの言語をベースにしますか？</h2>
+                <p>名前の響きのベースとなる言語を入力してください。</p>
+                <input type="text" id="input-language" placeholder="例：ラテン語、ドイツ語風、日本語">
+                <div class="btn-group">
+                    <button class="btn-prev">戻る</button>
+                    <button class="btn-next">次へ進む</button>
                 </div>
             </div>
-        </section>
-
-        <section id="about">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="label">01 / DESIGN</span>
-                    <h2>モビリティデザインへの情熱</h2>
-                </div>
-                <div class="about-grid">
-                    <div class="card glass reveal">
-                        <p>私は<strong>車のデザイン</strong>が大好きです。特にモビリティデザインに強い関心を持っています。</p>
-                    </div>
-                    <div class="sketch-visual reveal">
-                        <img src="assets/sketch-bg.png" alt="Design Sketch" class="sketch-img">
-                        <div class="sketch-annotation">PROTOTYPE SKETCH_V2.0</div>
-                    </div>
+            <div class="step" data-step="3">
+                <span class="step-num">03</span>
+                <h2>どんな雰囲気ですか？</h2>
+                <p>その名前に込める感情や空気感を入力してください。</p>
+                <input type="text" id="input-vibe" placeholder="例：冷酷、神秘的、温かい、凶悪">
+                <div class="btn-group">
+                    <button class="btn-prev">戻る</button>
+                    <button id="generate-btn" class="btn-primary">AIで命名する</button>
                 </div>
             </div>
-        </section>
-
-        <section id="hobbies">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="label">02 / LIFESTYLE</span>
-                    <h2>好きなこと</h2>
+            <div class="step" data-step="4">
+                <span class="step-num">04</span>
+                <h2>AIが提案する名前</h2>
+                <div id="loading" class="loading-spinner"></div>
+                <div id="result-area" class="result-display">
+                    <div id="suggested-reading" class="reading-kana">---</div>
+                    <h1 id="suggested-name">---</h1>
+                    <div id="name-meaning">---</div>
+                    <div class="vibe-tag" id="vibe-display">---</div>
                 </div>
-                <div class="hobbies-container">
-                    <div class="hobby-item card reveal" style="--delay: 0.1s">
-                        <div class="hobby-icon">⚽</div>
-                        <h3>Football</h3>
-                        <p>海外サッカー観戦が趣味です。欧州リーグの熱い戦いや、トッププレイヤーの戦術的な動きを見るのが大好きです。</p>
-                    </div>
-                    <div class="hobby-item card reveal" style="--delay: 0.2s">
-                        <div class="hobby-icon">🏎️</div>
-                        <h3>Cars & Bikes</h3>
-                        <p>車やバイクも大好きです。機械としての美しさや、エンジニアリングの粋を感じる瞬間、そして風を切って走る爽快感が魅力です。</p>
-                    </div>
-                    <div class="hobby-item card reveal" style="--delay: 0.3s">
-                        <div class="hobby-icon">🎮</div>
-                        <h3>Gaming</h3>
-                        <p>LOL, VALORANT, APEX LegendsなどのPCゲームに没頭しています。戦略とスキルが試される競争の世界が好きです。</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="vision">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="label">03 / PHILOSOPHY</span>
-                    <h2>AIとの向き合い方</h2>
-                </div>
-                <div class="card glass reveal">
-                    <p>私にとってAIは、支配されるものではなく、<strong>「やりたいことを手伝ってくれる道具」</strong>です。お互いにリスペクトを持ち、AIを駆使して新しい可能性に挑戦していきたいと考えています。</p>
-                    <div class="vision-footer">
-                        <p class="challenge">"Beyond the tools, into the creation."</p>
-                        <div class="signature">Nomura</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">NOMURA<span>_SYS</span></div>
-                <p>&copy; 2024 Nomura. Prototype build 1.0.4</p>
+                <button id="reset-btn" class="btn-secondary">もう一度名付ける</button>
             </div>
         </div>
-    </footer>
-
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 25%;"></div>
+        </div>
+    </main>
     <script src="script.js"></script>
-    <!-- SVG Pencil Texture Filter -->
-    <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
-        <filter id="pencil-texture">
-            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" />
-        </filter>
-    </svg>
 </body>
 </html>
